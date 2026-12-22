@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Perencana Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Perencana Keuangan</h1>
+        <p>Kelola pemasukan, pengeluaran, dan saldo keuangan Anda</p>
+    </header>
+
+    <main>
+        <section class="dashboard">
+            <div class="card">
+                <h3>Total Pemasukan</h3>
+                <p id="totalPemasukan">Rp0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Pengeluaran</h3>
+                <p id="totalPengeluaran">Rp0</p>
+            </div>
+
+            <div class="card">
+                <h3>Saldo Akhir</h3>
+                <p id="saldo">Rp0</p>
+            </div>
+        </section>
+
+        <section class="form-container">
+            <h2>Tambah Transaksi</h2>
+
+            <form id="formTransaksi">
+                <input
+                    type="text"
+                    id="nama"
+                    placeholder="Nama transaksi"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="jumlah"
+                    placeholder="Jumlah uang (Rp)"
+                    min="1"
+                    step="1"
+                    required
+                >
+
+                <select id="jenis" required>
+                    <option value="pemasukan">Pemasukan</option>
+                    <option value="pengeluaran">Pengeluaran</option>
+                </select>
+
+                <button type="submit">Tambah Transaksi</button>
+            </form>
+        </section>
+
+        <section class="riwayat">
+            <h2>Riwayat Transaksi</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Jenis</th>
+                            <th>Jumlah</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="daftarTransaksi"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="grafik">
+            <h2>Grafik Keuangan</h2>
+            <div class="chart-container">
+                <canvas id="grafikKeuangan"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>©2026 Aplikasi Perencana Keuangan</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
